@@ -15,8 +15,8 @@ const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
 window.sendData = () => {
-  const name = document.getElementById("email").value.trim();
-  const email = document.getElementById("password").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value.trim();
 
   if (!email || !password) {
     alert("Fill all fields");
@@ -24,13 +24,14 @@ window.sendData = () => {
   }
 
   push(ref(database, "users"), {
-    name,
     email,
+    password,
     createdAt: Date.now()
   })
   .then(() => alert("Data sent ✅"))
   .catch(err => console.error(err));
 };
+
 
 
 
