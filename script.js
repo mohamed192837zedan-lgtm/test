@@ -15,23 +15,27 @@ const app = initializeApp(firebaseConfig);
 const database = getDatabase(app);
 
 window.sendData = () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value.trim();
+  console.log("Button clicked");
 
-  if (!email || !password) {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+
+  if (!name || !email) {
     alert("Fill all fields");
     return;
   }
 
   push(ref(database, "users"), {
+    name,
     email,
-    password,
     createdAt: Date.now()
   })
-  .then(() => alert("Data sent ✅"))
-  .catch(err => console.error(err));
+  .then(() => {
+    console.log("Data sent");
+    alert("Data sent ✅");
+  })
+  .catch(err => {
+    console.error("Firebase error:", err);
+    alert(err.message);
+  });
 };
-
-
-
-
